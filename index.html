@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - FICDE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 150px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo Desarrollo de Recursos Humanos</div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">DRH, objetivos, modelos clásicos y modernos, beneficios.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">Detección de necesidades, evaluación, talento y cultura.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Casos de capacitación, planes de carrera, feedback.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Diseño de planes, elección de métodos, KPIs y mejora.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase();
+        }
+
+        // ===== ACTIVIDADES: validaciones de texto simplificadas ===
+const modules = {
+
+    // ===================== SÍNTESIS =====================
+    sintesis: [
+        {
+            type: 'text',
+            badge: 'DRH',
+            title: 'Concepto de Desarrollo de RRHH',
+            instruction: 'Con tus palabras: ¿qué es el Desarrollo de Recursos Humanos?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (v.includes('proceso') || v.includes('estrateg')) &&
+                       (v.includes('competenc') || v.includes('habilid') || v.includes('conocim')) &&
+                       (v.includes('crecim') || v.includes('carrera') || v.includes('largo plazo'));
+            },
+            tutor: 'Incluí mejora de personas y mirada a futuro, no solo capacitación puntual.',
+            explanation: 'El DRH es un proceso estratégico que mejora competencias, conocimientos y actitudes para el desempeño actual y el crecimiento profesional futuro dentro de la organización.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Diferencia',
+            title: 'DRH vs Capacitaciones puntuales',
+            instruction: 'Seleccioná características propias del DRH (no solo de la capacitación).',
+            items: [
+                { text: 'Incluye educación, evaluación y planificación de carrera', correct: true },
+                { text: 'Se centra solo en una habilidad técnica inmediata', correct: false },
+                { text: 'Es un proceso de largo plazo', correct: true },
+                { text: 'Busca preparar para asumir mayores responsabilidades', correct: true }
+            ],
+            tutor: 'DRH es más amplio que un curso aislado.',
+            explanation: 'La capacitación apunta al corto plazo, mientras el DRH integra múltiples acciones de desarrollo a largo plazo.'
+        },
+        {
+            type: 'text',
+            badge: 'Objetivos',
+            title: 'Objetivos del DRH',
+            instruction: 'Nombrá al menos dos objetivos del Desarrollo de Recursos Humanos.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return v.includes('productiv') || v.includes('desempe') ||
+                       v.includes('motiv') || v.includes('comprom') ||
+                       v.includes('retenc') || v.includes('adapt');
+            },
+            tutor: 'Pensá en impacto en personas y en la empresa.',
+            explanation: 'El DRH busca mejorar productividad, motivación, adaptabilidad, innovación y retención del talento.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Beneficios',
+            title: 'Beneficios del DRH',
+            instruction: 'Seleccioná beneficios para colaboradores y organización.',
+            items: [
+                { text: 'Crecimiento profesional y oportunidades de carrera', correct: true },
+                { text: 'Mayor satisfacción y motivación', correct: true },
+                { text: 'Reducción de rotación y costos de reemplazo', correct: true },
+                { text: 'Desvincular a quienes se desarrollan', correct: false }
+            ],
+            tutor: 'El desarrollo bien hecho gana la persona y gana la empresa.',
+            explanation: 'El DRH aumenta empleabilidad, compromiso, productividad y fortalece clima y cultura organizacional.'
+        },
+        {
+            type: 'blanks',
+            badge: 'Modelos',
+            title: 'Modelos tradicionales',
+            instruction: 'Completá dos modelos tradicionales de DRH.',
+            blanks: ['Capacitación técnica', 'Desarrollo de liderazgo'],
+            tutor: 'Según el manual, son enfoques clásicos del desarrollo.',
+            explanation: 'Modelos tradicionales se centran en capacitación técnica y preparación de futuros líderes.'
+        },
+        {
+            type: 'checklist',
+            badge: 'ModelosModernos',
+            title: 'Modelos modernos de DRH',
+            instruction: 'Seleccioná modelos actuales de desarrollo.',
+            items: [
+                { text: 'Aprendizaje continuo y desarrollo personal', correct: true },
+                { text: 'Desarrollo integral y gestión del talento', correct: true },
+                { text: 'Gestión del conocimiento', correct: true },
+                { text: 'Solo cursos esporádicos sin seguimiento', correct: false }
+            ],
+            tutor: 'Incluyen aprendizaje continuo, integralidad y foco en conocimiento.',
+            explanation: 'Modelos modernos combinan aprendizaje continuo, desarrollo integral y gestión del conocimiento organizacional.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Conocimiento',
+            title: 'Gestión del conocimiento',
+            instruction: 'Marcá elementos propios de la gestión del conocimiento.',
+            items: [
+                { text: 'Comunidades de práctica y colaboración', color: 'green' },
+                { text: 'Guardar el conocimiento solo en jefes', color: 'red' },
+                { text: 'Plataformas y bases de datos de saberes', color: 'green' },
+                { text: 'Evitar compartir experiencias entre equipos', color: 'red' }
+            ],
+            tutor: 'El conocimiento se potencia cuando se comparte.',
+            explanation: 'La gestión del conocimiento promueve intercambio, documentación y uso colectivo del saber.'
+        },
+        {
+            type: 'text',
+            badge: 'Carrera',
+            title: 'Plan de carrera',
+            instruction: '¿Qué es un plan de carrera dentro de la empresa?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return v.includes('camino') || v.includes('avance') ||
+                       v.includes('objetiv') || v.includes('meta') ||
+                       v.includes('competenc') || v.includes('ascenso');
+            },
+            tutor: 'Es un itinerario de crecimiento interno.',
+            explanation: 'Un plan de carrera define metas, competencias, plazos y apoyo para que el colaborador crezca dentro de la organización.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Crecimiento',
+            title: 'Crecimiento interno',
+            instruction: 'Seleccioná objetivos de las estrategias de crecimiento interno.',
+            items: [
+                { text: 'Retener talento', correct: true },
+                { text: 'Reducir costos de contratación externa', correct: true },
+                { text: 'Aumentar satisfacción y compromiso', correct: true },
+                { text: 'Depender siempre del mercado externo', correct: false }
+            ],
+            tutor: 'El talento interno es un activo clave.',
+            explanation: 'Las estrategias de crecimiento interno fomentan desarrollo, retención y mejor alineación cultural.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Tendencias',
+            title: 'Tendencias en DRH',
+            instruction: 'Marcá tendencias actuales en desarrollo de personas.',
+            items: [
+                { text: 'Digitalización y e-learning', color: 'green' },
+                { text: 'Microaprendizaje y gamificación', color: 'green' },
+                { text: 'Aprendizaje solo presencial y rígido', color: 'red' },
+                { text: 'Uso de IA para personalizar el aprendizaje', color: 'green' }
+            ],
+            tutor: 'Tecnología y personalización están muy presentes hoy.',
+            explanation: 'La digitalización, el e-learning, el microaprendizaje y la IA transforman el desarrollo del talento.'
+        }
+    ],
+
+    // ===================== ANÁLISIS =====================
+    analisis: [
+        {
+            type: 'text',
+            badge: 'Detección',
+            title: 'Detectar necesidades de capacitación',
+            instruction: '¿Por qué es clave detectar bien las necesidades de capacitación?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return v.includes('adecuad') || v.includes('recurs') ||
+                       v.includes('brecha') || v.includes('objetiv') ||
+                       v.includes('aline');
+            },
+            tutor: 'Sin diagnóstico, la capacitación se desperdicia.',
+            explanation: 'Detectar necesidades evita acciones irrelevantes y alinea la formación con brechas reales y objetivos organizacionales.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Enfoques',
+            title: 'Enfoques para detectar necesidades',
+            instruction: 'Seleccioná enfoques válidos para detectar necesidades de desarrollo.',
+            items: [
+                { text: 'Análisis de desempeño individual', correct: true },
+                { text: 'Encuestas y entrevistas', correct: true },
+                { text: 'Análisis de estrategia y objetivos', correct: true },
+                { text: 'Suponer sin consultar a nadie', correct: false }
+            ],
+            tutor: 'Se combinan miradas individuales, organizacionales y estratégicas.',
+            explanation: 'Se usan análisis de desempeño, encuestas, clima y alineación con la estrategia para definir necesidades.'
+        },
+        {
+            type: 'traffic',
+            badge: 'HerramientasDiag',
+            title: 'Herramientas de diagnóstico',
+            instruction: 'Marcá herramientas útiles para detectar necesidades.',
+            items: [
+                { text: 'Evaluaciones de competencias', color: 'green' },
+                { text: 'Matriz de competencias', color: 'green' },
+                { text: 'Focus groups', color: 'green' },
+                { text: 'Comentarios informales sin registro', color: 'red' }
+            ],
+            tutor: 'El DRH usa herramientas sistemáticas, no solo intuición.',
+            explanation: 'Matrices, evaluaciones, entrevistas y focus groups ayudan a mapear brechas de competencias.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Metodologías',
+            title: 'Metodologías de capacitación',
+            instruction: 'Seleccioná metodologías mencionadas en el manual.',
+            items: [
+                { text: 'Aprendizaje experiencial (juegos de rol, casos)', correct: true },
+                { text: 'E-learning y aprendizaje virtual', correct: true },
+                { text: 'Formación en el puesto (OJT)', correct: true },
+                { text: 'Solo lectura de manuales sin práctica', correct: false }
+            ],
+            tutor: 'Variar metodologías mejora el aprendizaje.',
+            explanation: 'El manual destaca aprendizaje experiencial, e-learning, OJT, aula tradicional y aprendizaje colaborativo.'
+        },
+        {
+            type: 'text',
+            badge: 'PlanesCarrera',
+            title: 'Elementos de un plan de carrera',
+            instruction: 'Mencioná dos elementos que debe tener un plan de carrera.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return v.includes('meta') || v.includes('objetiv') ||
+                       v.includes('competenc') || v.includes('habilid') ||
+                       v.includes('plazo') || v.includes('evaluac');
+            },
+            tutor: 'Pensá en metas, competencias y tiempos.',
+            explanation: 'Un plan de carrera incluye metas claras, habilidades requeridas, plazos y evaluaciones periódicas.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Evaluación',
+            title: 'Modelos de evaluación de desempeño',
+            instruction: 'Marcá modelos mencionados para evaluar desempeño.',
+            items: [
+                { text: 'Evaluación por supervisores directos', color: 'green' },
+                { text: 'Evaluación por competencias', color: 'green' },
+                { text: 'Modelo 360° o multifuente', color: 'green' },
+                { text: 'Evaluar solo por antigüedad', color: 'red' }
+            ],
+            tutor: 'La evaluación es base para el desarrollo.',
+            explanation: 'El manual describe modelos tradicionales, por competencias, 360°, por objetivos, BSC y BARS.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Desarrollo',
+            title: 'Evaluación como oportunidad',
+            instruction: 'Seleccioná formas de transformar la evaluación en desarrollo.',
+            items: [
+                { text: 'Retroalimentación constructiva', correct: true },
+                { text: 'Planes de acción individuales', correct: true },
+                { text: 'Programas de capacitación ligados a brechas', correct: true },
+                { text: 'Usar la evaluación solo para castigar', correct: false }
+            ],
+            tutor: 'La evaluación debe abrir puertas, no cerrarlas.',
+            explanation: 'Feedback, planes de acción, capacitación, mentoring y seguimiento convierten la evaluación en motor de desarrollo.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Talento',
+            title: 'Evaluación y gestión del talento',
+            instruction: 'Marcá relaciones correctas con la gestión del talento.',
+            items: [
+                { text: 'Identificar talentos clave de alto desempeño', color: 'green' },
+                { text: 'Planificar sucesión con base en evaluaciones', color: 'green' },
+                { text: 'Ignorar los resultados al decidir promociones', color: 'red' },
+                { text: 'Diseñar planes de desarrollo individual', color: 'green' }
+            ],
+            tutor: 'La evaluación alimenta decisiones estratégicas de talento.',
+            explanation: 'Las evaluaciones permiten identificar talento, planear sucesión, diseñar PDIs y mejorar retención.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Cultura',
+            title: 'Evaluación y cultura',
+            instruction: 'Seleccioná cómo se vincula la evaluación con la cultura organizacional.',
+            items: [
+                { text: 'Refuerza valores y comportamientos clave', correct: true },
+                { text: 'Puede fomentar cultura de mejora continua', correct: true },
+                { text: 'Debe ignorar los valores de la empresa', correct: false },
+                { text: 'Ayuda a alinear objetivos individuales con la misión', correct: true }
+            ],
+            tutor: 'Evaluar también es educar en cultura.',
+            explanation: 'La evaluación mide desempeño y alineación con valores, retroalimentando la cultura organizacional.'
+        },
+        {
+            type: 'traffic',
+            badge: 'KPIs',
+            title: 'Indicadores de DRH',
+            instruction: 'Marcá indicadores para medir impacto del desarrollo.',
+            items: [
+                { text: 'Tasa de rotación', color: 'green' },
+                { text: 'Satisfacción del colaborador', color: 'green' },
+                { text: 'Retención de talento clave', color: 'green' },
+                { text: 'Número de mails enviados', color: 'red' }
+            ],
+            tutor: 'Los KPIs conectan desarrollo con resultados.',
+            explanation: 'Rotación, satisfacción, retención, desempeño y tiempo de promoción son KPIs relevantes para DRH.'
+        }
+    ],
+
+    // ===================== ESCENARIOS =====================
+    escenarios: [
+        {
+            type: 'text',
+            badge: 'CasoBrechas',
+            title: 'Caso: brechas de desempeño',
+            instruction: 'Si un área tiene errores frecuentes y demoras, ¿qué harías desde DRH?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return v.includes('diagnost') || v.includes('evaluac') ||
+                       v.includes('competenc') || v.includes('capacit');
+            },
+            tutor: 'Primero entendé qué falta, después intervení.',
+            explanation: 'Se recomienda diagnosticar brechas con evaluaciones de desempeño y competencias, y luego diseñar capacitación focalizada.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Necesidades',
+            title: 'Detectar necesidades en la práctica',
+            instruction: 'Marcá acciones adecuadas.',
+            items: [
+                { text: 'Aplicar encuestas de necesidades a jefes y equipos', color: 'green' },
+                { text: 'Decidir temas de capacitación solo desde RRHH', color: 'red' },
+                { text: 'Revisar objetivos estratégicos antes de definir temario', color: 'green' },
+                { text: 'No usar datos de desempeño', color: 'red' }
+            ],
+            tutor: 'Las necesidades se construyen con muchas fuentes.',
+            explanation: 'Se sugiere combinar datos de desempeño, encuestas, entrevistas y estrategia para detectar necesidades.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Métodos',
+            title: 'Elegir método de formación',
+            instruction: 'Para desarrollar habilidades de liderazgo, seleccioná métodos adecuados.',
+            items: [
+                { text: 'Mentoring o coaching', correct: true },
+                { text: 'Juegos de rol y simulaciones', correct: true },
+                { text: 'Solo lectura de normas, sin práctica', correct: false },
+                { text: 'Proyectos desafiantes con apoyo', correct: true }
+            ],
+            tutor: 'Liderar se aprende haciendo, reflexionando y con guía.',
+            explanation: 'El manual destaca mentoring, coaching, aprendizaje experiencial y proyectos como claves en liderazgo.'
+        },
+        {
+            type: 'text',
+            badge: 'Clima',
+            title: 'Clima y desarrollo',
+            instruction: '¿Cómo puede el DRH mejorar el clima organizacional?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return v.includes('motiv') || v.includes('bienestar') ||
+                       v.includes('oportunid') || v.includes('crecim') ||
+                       v.includes('satisfac');
+            },
+            tutor: 'Conectá desarrollo, reconocimiento y oportunidades.',
+            explanation: 'Oportunidades de desarrollo y carrera mejoran satisfacción, compromiso y clima.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Planes',
+            title: 'Implementar planes de carrera',
+            instruction: 'Marcá prácticas coherentes con un plan de carrera.',
+            items: [
+                { text: 'Identificar roles y competencias clave', color: 'green' },
+                { text: 'Comunicar claramente oportunidades de crecimiento', color: 'green' },
+                { text: 'Mantener en secreto los criterios de promoción', color: 'red' },
+                { text: 'Vincular planes con capacitación específica', color: 'green' }
+            ],
+            tutor: 'Transparencia + desarrollo = compromiso.',
+            explanation: 'Planes de carrera claros, con competencias definidas y formación asociada, fortalecen la retención.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Evaluación360',
+            title: 'Escenario de evaluación 360°',
+            instruction: 'Seleccioná rasgos de una evaluación 360° bien aplicada.',
+            items: [
+                { text: 'Incluye jefes, pares y subordinados', correct: true },
+                { text: 'Incluye autoevaluación', correct: true },
+                { text: 'Feedback anónimo y constructivo', correct: true },
+                { text: 'Se usa para castigar sin diálogo', correct: false }
+            ],
+            tutor: 'La 360° apunta al desarrollo, no al castigo.',
+            explanation: 'La evaluación 360° ofrece múltiples miradas y favorece el autoconocimiento y la mejora.'
+        },
+        {
+            type: 'text',
+            badge: 'Feedback',
+            title: 'Dar feedback efectivo',
+            instruction: 'Describí una característica clave del feedback constructivo.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return v.includes('especif') || v.includes('clar') ||
+                       v.includes('futuro') || v.includes('comport') ||
+                       v.includes('impact');
+            },
+            tutor: 'Recordá el modelo situación–comportamiento–impacto.',
+            explanation: 'El feedback debe ser específico, equilibrado y orientado al futuro, usando modelos como SBI.'
+        },
+        {
+            type: 'traffic',
+            badge: 'TalentoClave',
+            title: 'Gestión de talento clave',
+            instruction: 'Marcá decisiones adecuadas con personas de alto potencial.',
+            items: [
+                { text: 'Incluirlas en planes de sucesión', color: 'green' },
+                { text: 'No darles oportunidades de desarrollo', color: 'red' },
+                { text: 'Asignar proyectos desafiantes', color: 'green' },
+                { text: 'No comunicarles expectativas de crecimiento', color: 'red' }
+            ],
+            tutor: 'El talento clave necesita desafíos y planes claros.',
+            explanation: 'Matrices de talento y PDIs ayudan a definir sucesión y desarrollo para personas de alto potencial.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Digital',
+            title: 'Escenario de digitalización',
+            instruction: 'Seleccioná acciones para digitalizar el desarrollo.',
+            items: [
+                { text: 'Implementar plataforma de e-learning', correct: true },
+                { text: 'Incorporar microaprendizaje y gamificación', correct: true },
+                { text: 'Desalentar el uso de herramientas digitales', correct: false },
+                { text: 'Medir participación y resultados de cursos online', correct: true }
+            ],
+            tutor: 'Digitalizar no es solo subir PDFs.',
+            explanation: 'El manual destaca plataformas online, microcontenidos, gamificación y datos para mejorar el aprendizaje.'
+        },
+        {
+            type: 'text',
+            badge: 'IA',
+            title: 'IA y desarrollo',
+            instruction: 'Mencioná un uso de la IA en el desarrollo del talento.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return v.includes('personaliz') || v.includes('predict') ||
+                       v.includes('recomen') || v.includes('evaluac');
+            },
+            tutor: 'Pensá en personalización, predicción o evaluación.',
+            explanation: 'La IA permite personalizar rutas de aprendizaje, evaluar competencias y anticipar potencial de desarrollo.'
+        }
+    ],
+
+    // ===================== PRÁCTICA =====================
+    practica: [
+        {
+            type: 'checklist',
+            badge: 'Diagnóstico',
+            title: 'Pasos para un plan de capacitación',
+            instruction: 'Seleccioná pasos correctos para armar un plan de capacitación.',
+            items: [
+                { text: 'Detectar necesidades con herramientas adecuadas', correct: true },
+                { text: 'Definir objetivos claros y medibles', correct: true },
+                { text: 'Elegir metodologías alineadas al contenido', correct: true },
+                { text: 'No evaluar resultados', correct: false }
+            ],
+            tutor: 'Diseño = diagnóstico + objetivos + método + evaluación.',
+            explanation: 'Un plan sólido parte del diagnóstico, define objetivos, métodos y criterios de evaluación.'
+        },
+        {
+            type: 'text',
+            badge: 'Objetivos',
+            title: 'Objetivos SMART de desarrollo',
+            instruction: 'Escribí un ejemplo de objetivo SMART de desarrollo para un puesto administrativo.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return v.includes('medible') || v.match(/\b\d+%/) ||
+                       v.includes('seman') || v.includes('mes') ||
+                       v.includes('lograr') || v.includes('mejorar');
+            },
+            tutor: 'Incluí qué, cuánto, cómo y en cuánto tiempo.',
+            explanation: 'El modelo por objetivos usa metas específicas, medibles, alcanzables, relevantes y con tiempo definido.'
+        },
+        {
+            type: 'blanks',
+            badge: 'PlanAccion',
+            title: 'Plan de acción individual',
+            instruction: 'Completá tres componentes de un plan de acción de desarrollo.',
+            blanks: ['Objetivo de desarrollo', 'Acciones concretas', 'Plazo y seguimiento'],
+            tutor: 'Es el puente entre evaluación y cambio.',
+            explanation: 'Un PDI define objetivos, acciones, recursos y fechas de revisión del avance.'
+        },
+        {
+            type: 'traffic',
+            badge: 'MétodosFormación',
+            title: 'Elegir método según objetivo',
+            instruction: 'Marcá combinaciones adecuadas.',
+            items: [
+                { text: 'Habilidad técnica: taller práctico u OJT', color: 'green' },
+                { text: 'Trabajo en equipo: aprendizaje colaborativo', color: 'green' },
+                { text: 'Liderazgo: coaching y simulaciones', color: 'green' },
+                { text: 'Comunicación: solo enviar un PDF por mail', color: 'red' }
+            ],
+            tutor: 'Cada objetivo pide un método específico.',
+            explanation: 'El manual relaciona tipo de habilidad con métodos como OJT, aula, coaching y aprendizaje colaborativo.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Mentoring',
+            title: 'Programa de mentoring',
+            instruction: 'Seleccioná elementos de un buen programa de mentoring.',
+            items: [
+                { text: 'Definir objetivos de la relación mentor–mentee', correct: true },
+                { text: 'Establecer encuentros periódicos', correct: true },
+                { text: 'No aclarar expectativas', correct: false },
+                { text: 'Registrar avances y aprendizajes', correct: true }
+            ],
+            tutor: 'Mentoring = vínculo, objetivos y seguimiento.',
+            explanation: 'Mentoring y coaching se estructuran con objetivos claros, plan y revisión del progreso.'
+        },
+        {
+            type: 'text',
+            badge: 'Seguimiento',
+            title: 'Seguimiento del desarrollo',
+            instruction: '¿Por qué es importante revisar periódicamente los planes de desarrollo?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return v.includes('ajust') || v.includes('progres') ||
+                       v.includes('mejora continua') || v.includes('correg');
+            },
+            tutor: 'Sin seguimiento, el plan queda en el papel.',
+            explanation: 'Revisar periódicamente permite ajustar acciones, reconocer avances y mantener la motivación.'
+        },
+        {
+            type: 'traffic',
+            badge: 'KPIsDRH',
+            title: 'Medir el impacto del DRH',
+            instruction: 'Marcá indicadores adecuados para un informe de DRH.',
+            items: [
+                { text: 'Desempeño antes y después de la capacitación', color: 'green' },
+                { text: 'Tasa de participación en programas de formación', color: 'green' },
+                { text: 'Tiempo hasta la promoción interna', color: 'green' },
+                { text: 'Número de correos enviados en el año', color: 'red' }
+            ],
+            tutor: 'Los KPIs deben conectar formación con resultados.',
+            explanation: 'El manual sugiere indicadores como desempeño, rotación, participación y promoción interna.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Experiencia',
+            title: 'Experiencia del colaborador',
+            instruction: 'Seleccioná acciones que mejoran la experiencia del colaborador en DRH.',
+            items: [
+                { text: 'Ofrecer rutas de aprendizaje personalizadas', correct: true },
+                { text: 'Escuchar expectativas de desarrollo', correct: true },
+                { text: 'Imponer programas sin consultar', correct: false },
+                { text: 'Reconocer públicamente logros de formación', correct: true }
+            ],
+            tutor: 'La experiencia del colaborador importa tanto como el contenido.',
+            explanation: 'Una buena experiencia aumenta satisfacción, compromiso y eficacia de los programas de desarrollo.'
+        },
+        {
+            type: 'text',
+            badge: 'CasoIA',
+            title: 'Aplicar IA en un caso',
+            instruction: 'Proponé un uso concreto de IA para apoyar el desarrollo en una empresa mediana.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return v.includes('plataforma') || v.includes('recomen') ||
+                       v.includes('predict') || v.includes('trazar') ||
+                       v.includes('personaliz');
+            },
+            tutor: 'Pensá en recomendaciones, predicción o evaluación automatizada.',
+            explanation: 'La IA puede sugerir cursos, evaluar competencias online y anticipar necesidades de desarrollo.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Mejora',
+            title: 'Cultura de mejora continua',
+            instruction: 'Marcá prácticas que fomentan la mejora continua.',
+            items: [
+                { text: 'Evaluaciones periódicas con feedback', color: 'green' },
+                { text: 'Capacitaciones aisladas sin conexión', color: 'red' },
+                { text: 'Reconocer avances y aprendizajes', color: 'green' },
+                { text: 'Ver la evaluación solo como trámite anual', color: 'red' }
+            ],
+            tutor: 'Mejora continua = evaluación + desarrollo + reconocimiento.',
+            explanation: 'El DRH promueve una cultura donde evaluar, aprender y mejorar es un ciclo constante.'
+        }
+    ]
+};
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value);
+                    const ans = normalizar(inp.dataset.ans);
+                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisá tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>No pasa nada, aprendamos juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            // Replay del último audio de módulo reproducido
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
